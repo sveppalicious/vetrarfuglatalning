@@ -1,0 +1,139 @@
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f6f8f9;   /* snow */
+  --ink: #1e3442;     /* winter sea, slate */
+  --muted: #566a75;
+  --frost: #d3dce1;   /* lines */
+  --field: #ffffff;
+  --sun: #d99a2b;     /* low winter sun: the one action */
+  --sun-ink: #2a1c05;
+  --warn-bg: #fdf3e1;
+  --error: #a3261d;
+  --error-bg: #fbeceb;
+  --radius: 6px;
+  --step: 1.25rem;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+main { max-width: 40rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+
+h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 .75rem; font-weight: 700; letter-spacing: -.01em; }
+h2 { font-size: 1.25rem; line-height: 1.3; margin: 0 0 .75rem; font-weight: 700; }
+p { margin: 0 0 .75rem; }
+a { color: inherit; text-underline-offset: .15em; }
+.intro { margin-bottom: 2rem; }
+.aside, footer { color: var(--muted); font-size: .9375rem; }
+footer { margin-top: 2.5rem; border-top: 1px solid var(--frost); padding-top: 1rem; }
+
+/* The steps are a real sequence: paste, check, fill in, download. */
+.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; }
+.step { counter-increment: step; position: relative; padding: 0 0 2rem 2.75rem; }
+.step::before {
+  content: counter(step);
+  position: absolute; left: 0; top: .05rem;
+  width: 1.85rem; height: 1.85rem; border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  display: grid; place-items: center;
+  font-weight: 700; font-size: .9375rem;
+  font-variant-numeric: tabular-nums;
+}
+.step:not(:last-child)::after {
+  content: ""; position: absolute; left: .9rem; top: 2.2rem; bottom: .4rem;
+  border-left: 1.5px solid var(--frost);
+}
+
+label { display: block; font-weight: 700; font-size: .9375rem; margin: 0 0 .85rem; }
+label.check { display: flex; gap: .55rem; align-items: flex-start; font-weight: 400; }
+label.check input { margin-top: .3rem; width: 1.05rem; height: 1.05rem; accent-color: var(--ink); }
+input:not([type=checkbox]), textarea {
+  display: block; width: 100%; margin-top: .3rem;
+  font: inherit; font-weight: 400; color: var(--ink);
+  background: var(--field);
+  border: 1.5px solid var(--frost); border-radius: var(--radius);
+  padding: .5rem .65rem;
+}
+textarea { resize: vertical; }
+input:focus-visible, textarea:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--ink); outline-offset: 2px;
+}
+input[aria-invalid=true] { border-color: var(--error); }
+
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 .75rem; }
+.grid.two { grid-template-columns: 1fr 1fr; }
+@media (max-width: 34rem) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  h1 { font-size: 1.7rem; }
+  .step { padding-left: 2.4rem; }
+}
+
+button {
+  font: inherit; font-weight: 700; cursor: pointer;
+  border-radius: var(--radius); padding: .6rem 1.1rem; border: 1.5px solid var(--ink);
+}
+button.secondary { background: transparent; color: var(--ink); }
+button.secondary:hover { background: #e9eef1; }
+button.primary { background: var(--sun); color: var(--sun-ink); border-color: var(--sun); font-size: 1.0625rem; padding: .75rem 1.35rem; }
+button.primary:hover { background: #c98a1f; border-color: #c98a1f; }
+button:disabled { opacity: .55; cursor: progress; }
+
+.status { min-height: 1.5em; margin-top: .6rem; color: var(--muted); }
+.status.error { color: var(--error); font-weight: 700; }
+
+.weather { margin: 0 0 1rem; border-top: 1px solid var(--frost); border-bottom: 1px solid var(--frost); padding: .6rem 0; }
+.weather summary { cursor: pointer; font-weight: 700; padding: .2rem 0; }
+.weather[open] summary { margin-bottom: .75rem; }
+
+/* Checklists fetched */
+.lists { list-style: none; padding: 0; margin: 0 0 1rem; }
+.lists li { display: flex; flex-wrap: wrap; gap: .1rem .75rem; padding: .35rem 0; border-bottom: 1px solid var(--frost); font-variant-numeric: tabular-nums; }
+.lists .id { font-weight: 700; }
+.lists .meta { color: var(--muted); }
+.lists button { margin-left: auto; padding: .1rem .55rem; font-size: .875rem; font-weight: 400; border-color: var(--frost); background: transparent; color: var(--muted); }
+
+.notices { list-style: none; padding: 0; margin: 0 0 1rem; }
+.notices li { background: var(--warn-bg); border-left: 3px solid var(--sun); padding: .5rem .75rem; margin-bottom: .4rem; font-size: .9375rem; border-radius: 0 var(--radius) var(--radius) 0; }
+.notices li.error { background: var(--error-bg); border-left-color: var(--error); color: var(--error); font-weight: 700; }
+
+/* The preview, drawn like the printed count sheet: name, dotted leader, count. */
+.sheet {
+  background: var(--field);
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  padding: .85rem 1rem 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.sheet h3 { font-size: .9375rem; margin: .9rem 0 .3rem; color: var(--muted); font-weight: 700; }
+.sheet h3:first-child { margin-top: 0; }
+.sheet ol { list-style: none; margin: 0; padding: 0; }
+.sheet li { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: .4rem; padding: .18rem 0; }
+.sheet li::after { content: ""; }
+.sheet .leader { border-bottom: 1.5px dotted var(--frost); transform: translateY(-.3rem); }
+.sheet .n { font-weight: 700; min-width: 2.5ch; text-align: right; }
+.sheet .n.x { color: var(--error); }
+.sheet .note { grid-column: 1 / -1; color: var(--muted); font-size: .875rem; margin-top: -.1rem; }
+.sheet .total { border-top: 1.5px solid var(--ink); margin-top: .6rem; padding-top: .45rem; display: flex; justify-content: space-between; font-weight: 700; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .step[data-new] { animation: arrive .35s ease-out; }
+  @keyframes arrive { from { opacity: 0; transform: translateY(.35rem); } }
+}

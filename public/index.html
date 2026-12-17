@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="is">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vetrarfuglatalning úr eBird</title>
+  <meta name="description" content="Fylltu út Excel-eyðublað vetrarfuglatalningar með eBird-gátlistunum þínum.">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <h1>Vetrarfuglatalning úr eBird</h1>
+      <p>Límdu inn eBird-gátlistana úr talningunni og fáðu Excel-eyðublaðið útfyllt, tilbúið til að senda Náttúrufræðistofnun eins og venjulega.</p>
+      <p class="aside">Óopinbert hjálpartól, gert af sjálfboðaliða. Það sem þú skrifar hér fer hvergi nema í skjalið sem þú sækir. Lestu skjalið yfir áður en þú sendir það.</p>
+    </header>
+
+    <ol class="steps">
+      <li class="step" id="step-lists">
+        <h2>Gátlistar úr eBird</h2>
+        <label for="ids">Tenglar eða númer gátlista, einn eða fleiri frá sama degi</label>
+        <textarea id="ids" rows="3" spellcheck="false" placeholder="ebird.org/checklist/S123456789"></textarea>
+        <button type="button" id="fetch" class="secondary">Sækja gátlista</button>
+        <p class="status" id="fetch-status" role="status" aria-live="polite"></p>
+      </li>
+
+      <li class="step" id="step-check" hidden>
+        <h2>Það sem fer á eyðublaðið</h2>
+        <ul class="lists" id="lists"></ul>
+        <ul class="notices" id="notices"></ul>
+        <div class="sheet" id="sheet" aria-label="Tegundir á eyðublaðinu"></div>
+      </li>
+
+      <li class="step" id="step-form" hidden>
+        <h2>Upplýsingar um talninguna</h2>
+        <form id="form" novalidate>
+          <div class="grid">
+            <label>Svæði nr.<input name="area" inputmode="numeric" autocomplete="off" required></label>
+            <label>Dagsetning<input name="date" type="date" required></label>
+            <label>Byrjað<input name="timeFrom" type="time"></label>
+            <label>Lokið<input name="timeTo" type="time"></label>
+          </div>
+          <div class="grid two">
+            <label>Nafn<input name="name" autocomplete="name"></label>
+            <label>Netfang<input name="email" type="email" autocomplete="email"></label>
+          </div>
+          <label>Heimili<input name="address" autocomplete="street-address"></label>
+          <label>Aðrir talningamenn<input name="otherCounters"></label>
+          <label>Hvernig talið<input name="method" placeholder="Gangandi, úr bíl …"></label>
+          <div class="grid two">
+            <label>Kíkisstærð<input name="binoculars" placeholder="10×42"></label>
+            <label>Fjarsjá<input name="scope"></label>
+          </div>
+
+          <details class="weather">
+            <summary>Veður og skilyrði</summary>
+            <div class="grid">
+              <label>Hiti °C<input name="temperature" inputmode="decimal"></label>
+              <label>Vindátt<input name="windDirection"></label>
+              <label>Vindur<input name="wind"></label>
+              <label>Vindstig<input name="beaufort" inputmode="numeric"></label>
+              <label>Úrkoma<input name="precipitation"></label>
+              <label>Skýjahula<input name="cloudCover"></label>
+              <label>Ský x/8<input name="cloudX8" inputmode="numeric"></label>
+              <label>Snjóalög<input name="snow"></label>
+              <label>Sjólag<input name="sea"></label>
+              <label>Skilyrði<input name="conditions"></label>
+            </div>
+            <label>Almenn veðurlýsing<textarea name="weather" rows="2"></textarea></label>
+          </details>
+
+          <label>Breytingar á svæðinu eða svæðismörkum<textarea name="areaDescription" rows="2"></textarea></label>
+          <label>Almennar athugasemdir<textarea name="comments" rows="3"></textarea></label>
+          <label class="check"><input type="checkbox" name="remember" checked> Muna nafn, netfang, heimili og svæði á þessari tölvu</label>
+
+          <button type="submit" id="download" class="primary">Sækja Excel-eyðublað</button>
+          <p class="status" id="download-status" role="status" aria-live="polite"></p>
+        </form>
+      </li>
+    </ol>
+
+    <footer>
+      <p>Tegundalistinn fylgir eyðublaðinu fyrir veturinn 2025–26. Fálki, snæugla og eyrugla koma ekki úr eBird, því eBird felur þær; skráðu þær beint í skjalið. Gögn úr <a href="https://ebird.org">eBird</a>.</p>
+    </footer>
+  </main>
+</body>
+</html>

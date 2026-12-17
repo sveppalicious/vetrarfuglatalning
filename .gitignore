@@ -1,0 +1,8 @@
+node_modules/
+.dev.vars
+.wrangler/
+public/app.js
+public/app.js.LEGAL.txt
+public/eydublad-2025.xlsx
+public/chunks/
+prufa-*.xlsx
