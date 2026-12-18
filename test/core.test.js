@@ -1,11 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { parseChecklistIds, mergeChecklists, formCells, fileName, ageSexCell } from "../src/core.js";
+import { parseChecklistIds, mergeChecklists, formCells, fileName, ageSexCell, TEMPLATE_FILE } from "../src/core.js";
 import { fillForm, loadTemplate } from "../src/excel.js";
 
 const data = JSON.parse(readFileSync(new URL("../data/species.json", import.meta.url), "utf8"));
-const TEMPLATE = readFileSync(new URL("../template/eydublad-2025.xlsx", import.meta.url));
+const TEMPLATE = readFileSync(new URL(`../template/${TEMPLATE_FILE}`, import.meta.url));
 const code = (name) => Object.keys(data.codes).find((c) => data.codes[c][1] === 0 && data.species[data.codes[c][0]].n === name);
 const list = (subId, obsDt, obs, extra = {}) => ({ subId, obsDt, durationHrs: 1, subnational1Code: "IS-1", numSpecies: obs.length, obs, ...extra });
 
@@ -75,7 +75,7 @@ test("cells: header, species rows, other species, shaded sex/age cells go to the
   assert.equal(c.A93, data.species[data.codes[other][0]].n);
   assert.equal(c.B93, 1);
   assert.match(c.A107, /S1000001/);
-  assert.equal(fileName({ area: "123" }, r), "vetrarfuglatalning-2025-svaedi-123-2026-01-03.xlsx");
+  assert.equal(fileName({ area: "123" }, r), "vetrarfuglatalning-2026-svaedi-123-2026-01-03.xlsx");
 });
 
 test("every species on the form matches the template row's label", async () => {
@@ -93,4 +93,10 @@ test("the filled file opens and keeps the form's formulas", async () => {
   assert.equal(ws.getCell("G2").value, "7");
   assert.equal(ws.getCell("G3").value.toISOString().slice(0, 10), "2026-01-03");
   assert.deepEqual(ws.getCell("B101").value.formula, "SUM(B30:B100)");
+});
+
+test("the template is this season's form", async () => {
+  const { SEASON } = await import("../src/core.js");
+  const ws = (await loadTemplate(TEMPLATE)).worksheets[0];
+  assert.equal(String(ws.getCell("E1").value).trim(), `FUGLATALNING ${SEASON}`);
 });

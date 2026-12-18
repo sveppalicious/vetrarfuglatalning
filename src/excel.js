@@ -1,4 +1,4 @@
-// Fill the official form (template/eydublad-2025.xlsx, converted from NÍ's .xls with Excel).
+// Fill the official form (template/eydublad-<year>.xlsx, converted from NÍ's .xls with Excel).
 // Only values are written: the form's layout, borders, shading and formulas stay as they are.
 import ExcelJS from "exceljs/dist/exceljs.min.js";
 import { FORM } from "./core.js";

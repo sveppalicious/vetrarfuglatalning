@@ -3,6 +3,6 @@ node_modules/
 .wrangler/
 public/app.js
 public/app.js.LEGAL.txt
-public/eydublad-2025.xlsx
+public/eydublad-*.xlsx
 public/chunks/
 prufa-*.xlsx

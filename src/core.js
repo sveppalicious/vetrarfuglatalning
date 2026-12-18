@@ -8,7 +8,11 @@
 /** eBird hides these in Iceland, so they never come through the API. */
 export const SENSITIVE_IS = ["Fálki", "Snæugla", "Eyrugla"];
 
-/** Rows of the 2025 form ("jól2025"). Species on the form: row = 29 + position (1–62). */
+/** The count this form is for: "FUGLATALNING 2026" (the 2026–27 winter). */
+export const SEASON = 2026;
+export const TEMPLATE_FILE = `eydublad-${SEASON}.xlsx`;
+
+/** Rows of the 2026 form ("jól2026", the same rows as 2025). Species on the form: row = 29 + position (1–62). */
 export const FORM = {
   firstSpeciesRow: 30,
   otherRows: [93, 94, 95, 96, 97, 98, 99, 100], // "Aðrar tegundir"
@@ -190,9 +194,9 @@ export function formCells(result, fields, shaded = new Set()) {
   return cells;
 }
 
-/** A file name like "vetrarfuglatalning-2025-svaedi-123-2026-01-03.xlsx". */
+/** A file name like "vetrarfuglatalning-2026-svaedi-123-2027-01-03.xlsx". */
 export function fileName(fields, result) {
   const area = String(fields.area ?? "").replace(/[^0-9A-Za-z]+/g, "") || "svaedi";
   const date = fields.date || result.date || "";
-  return `vetrarfuglatalning-2025-svaedi-${area}${date ? `-${date}` : ""}.xlsx`;
+  return `vetrarfuglatalning-${SEASON}-svaedi-${area}${date ? `-${date}` : ""}.xlsx`;
 }

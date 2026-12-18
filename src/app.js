@@ -1,6 +1,6 @@
 // The page: fetch checklists through /api/checklist/:id, show what goes on the form, download it.
 import data from "../data/species.json";
-import { parseChecklistIds, mergeChecklists, formCells, fileName } from "./core.js";
+import { parseChecklistIds, mergeChecklists, formCells, fileName, TEMPLATE_FILE } from "./core.js";
 
 const $ = (sel) => document.querySelector(sel);
 const checklists = new Map(); // subId -> eBird checklist, in the order they were added
@@ -8,6 +8,7 @@ let result = null;
 const touched = new Set(); // date/time fields the counter changed themselves
 const REMEMBER = ["name", "email", "address", "area"];
 const STORE = "vetrarfugl-ebird";
+const API = (document.querySelector('meta[name="checklist-api"]')?.content ?? "").replace(/\/+$/, "");
 
 const form = $("#form");
 const field = (name) => form.elements.namedItem(name);
@@ -26,7 +27,7 @@ function status(el, text, isError = false) {
 async function fetchOne(id) {
   let res;
   try {
-    res = await fetch(`/api/checklist/${id}`);
+    res = await fetch(`${API}/api/checklist/${id}`);
   } catch {
     throw new Error("Engin tenging. Athugaðu nettenginguna og reyndu aftur.");
   }
@@ -132,7 +133,7 @@ form.addEventListener("submit", async (e) => {
   btn.disabled = true;
   status(st, "Útbý skjalið …");
   try {
-    template ??= await (await fetch("eydublad-2025.xlsx")).arrayBuffer();
+    template ??= await (await fetch(TEMPLATE_FILE)).arrayBuffer();
     const { fillForm } = await import("./excel.js"); // ExcelJS (≈1 MB) only when downloading
     const bytes = await fillForm(template, (shaded) => formCells(result, fields, shaded));
     const url = URL.createObjectURL(new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));

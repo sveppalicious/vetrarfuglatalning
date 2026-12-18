@@ -29,3 +29,13 @@ test("eBird's errors become plain messages", async () => {
   assert.equal((await checklistResponse("S1234567", "key", fake(403, {}))).status, 502);
   assert.equal((await checklistResponse("S1234567", "", fake(200, {}))).status, 500);
 });
+
+test("the worker answers only the allowed site, and says so in CORS", async () => {
+  const { default: worker } = await import("../worker/index.js");
+  const env = { ALLOWED_ORIGINS: "https://sveppalicious.github.io", EBIRD_API_KEY: "" };
+  const req = (origin) => new Request("https://w.example/api/checklist/S1234567", origin ? { headers: { Origin: origin } } : {});
+  assert.equal((await worker.fetch(req("https://evil.example"), env)).status, 403);
+  const ok = await worker.fetch(req("https://sveppalicious.github.io"), env);
+  assert.equal(ok.headers.get("Access-Control-Allow-Origin"), "https://sveppalicious.github.io");
+  assert.equal((await worker.fetch(new Request("https://w.example/"), env)).status, 404);
+});

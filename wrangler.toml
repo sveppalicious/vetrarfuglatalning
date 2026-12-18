@@ -2,8 +2,8 @@ name = "vetrarfugl-ebird"
 main = "worker/index.js"
 compatibility_date = "2026-12-01"
 
-[assets]
-directory = "public"
-binding = "ASSETS"
+[vars]
+# Sites whose pages may fetch checklists through this worker (comma-separated, no trailing slash).
+ALLOWED_ORIGINS = "https://sveppalicious.github.io"
 
 # The eBird API key is a secret, not set here:  npx wrangler secret put EBIRD_API_KEY

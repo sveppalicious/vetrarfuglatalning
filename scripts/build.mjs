@@ -1,6 +1,7 @@
 // Bundle src/app.js (with ExcelJS and the species list) into public/app.js, and copy the template.
 import { build } from "esbuild";
 import { copyFileSync } from "node:fs";
+import { TEMPLATE_FILE } from "../src/core.js";
 
 await build({
   entryPoints: ["src/app.js"],
@@ -13,5 +14,5 @@ await build({
   chunkNames: "chunks/[name]-[hash]",
   legalComments: "linked",
 });
-copyFileSync("template/eydublad-2025.xlsx", "public/eydublad-2025.xlsx");
+copyFileSync(`template/${TEMPLATE_FILE}`, `public/${TEMPLATE_FILE}`);
 console.log("built public/app.js");
