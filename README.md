@@ -18,7 +18,8 @@ Made by Sverrir as a personal tool. It isn't part of Náttúrufræðistofnun's w
 - **The server piece** (`worker/`) is a Cloudflare Worker. Its only job is to fetch a checklist
   from eBird with the API key, which must not be in the page. Browsers may call it only from the
   sites in `ALLOWED_ORIGINS` (`wrangler.toml`); the page finds it through the `checklist-api`
-  meta tag in `public/index.html` (empty = the same site, as in local development). It passes on just what the form
+  meta tag in `public/index.html`. Locally, `npm run dev` ignores that address and fetches through
+  its own copy of the key service, since the deployed worker answers only the published site. It passes on just what the form
   needs: date, time, duration, region and the species counts with their notes. The observer's
   name, location and checklist comments are dropped.
 - **Merging** follows the winter count site's eBird import: counts for the same species are
@@ -58,7 +59,8 @@ npx wrangler secret put EBIRD_API_KEY    # paste the key when asked
 npx wrangler deploy                      # prints the worker's address
 ```
 
-The address looks like `https://vetrarfugl-ebird.<your-subdomain>.workers.dev`.
+The address is https://vetrarfugl-ebird.sveppalicious.workers.dev (a new `workers.dev` subdomain
+takes a few minutes before it answers).
 
 **2. Point the page at it:** put that address in `public/index.html`:
 

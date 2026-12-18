@@ -29,5 +29,7 @@ createServer(async (req, res) => {
   const file = join("public", rel);
   if (!file.startsWith("public") || !existsSync(file) || !statSync(file).isFile()) { res.writeHead(404); res.end("Not found"); return; }
   res.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream" });
-  res.end(readFileSync(file));
+  // Locally, checklists come from this server (the deployed worker only answers the published site).
+  if (file.endsWith(".html")) res.end(readFileSync(file, "utf8").replace(/(<meta name="checklist-api" content=")[^"]*/, "$1"));
+  else res.end(readFileSync(file));
 }).listen(port, "127.0.0.1", () => console.log(`http://127.0.0.1:${port}`));
